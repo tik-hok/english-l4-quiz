@@ -82,6 +82,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .list button.bad .mk{color:var(--no)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .actions button{flex:1 1 180px}
+.kk{font-family:"Segoe UI","Lucida Sans Unicode","Noto Sans","Arial Unicode MS",sans-serif;font-weight:400;letter-spacing:.02em}
 h2{font-size:22px;margin:0 0 6px}
 @media (max-width:480px){.qnum b{font-size:68px}.ctrl{grid-template-columns:1fr 1fr}.ctrl .main{grid-column:1/-1;order:-1}}
 @media (prefers-reduced-motion:reduce){.speaker.talk{animation:none}.progress i{transition:none}}
@@ -227,7 +228,7 @@ function show(){
   $("#bar").style.width = (idx / order.length * 100) + "%";
   $("#prevBtn").disabled = idx === 0;
   $("#nextBtn").textContent = idx === order.length - 1 ? "完成 ▶" : "下一題 ▶";
-  $("#peek").innerHTML = `${q.w}<small>${q.zh}　·　${q.s}</small>`;
+  $("#peek").innerHTML = `${q.w}<small><span class="kk">${q.kk}</span>　${q.zh}　·　${q.s}</small>`;
 }
 function read(){
   clearTimer();
@@ -268,7 +269,7 @@ function finish(){
   const ul = $("#list"); ul.innerHTML = "";
   order.forEach((q,i) => {
     const li = document.createElement("li");
-    li.innerHTML = `<button type="button" class="ok" aria-pressed="true"><span class="no">${i+1}.</span><span class="w">${q.w}<small>${q.zh}</small></span><span class="mk">✓</span></button>`;
+    li.innerHTML = `<button type="button" class="ok" aria-pressed="true"><span class="no">${i+1}.</span><span class="w">${q.w}<small><span class="kk">${q.kk}</span>　${q.zh}</small></span><span class="mk">✓</span></button>`;
     li.firstChild.addEventListener("click", e => {
       marks[i] = !marks[i];
       const b = e.currentTarget;

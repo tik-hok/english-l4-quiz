@@ -45,6 +45,8 @@ a.choice.main{border-color:var(--acc);background:var(--soft)}
 .grid li{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
 .grid b{display:block;font-family:var(--en);font-size:28px;font-weight:600;color:var(--acc);line-height:1.2}
 .grid span{font-size:15px;color:var(--muted)}
+.kk{font-family:"Segoe UI","Lucida Sans Unicode","Noto Sans","Arial Unicode MS",sans-serif;font-weight:400;letter-spacing:.02em}
+.grid .kk{display:block;font-size:15px;color:var(--ink)}
 footer{margin-top:28px;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -65,7 +67,7 @@ footer{margin-top:28px;font-size:13px;color:var(--muted)}
 </div>
 <script src="words.js"></script>
 <script>
-document.getElementById("wl").innerHTML = WORDS.map(x => `<li><b>${x.w}</b><span>${x.zh}</span></li>`).join("");
+document.getElementById("wl").innerHTML = WORDS.map(x => `<li><b>${x.w}</b><span class="kk">${x.kk}</span><span>${x.zh}</span></li>`).join("");
 </script>
 </body>
 </html>

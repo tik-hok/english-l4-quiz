@@ -53,6 +53,9 @@ li{display:flex;gap:8px;align-items:baseline;break-inside:avoid;flex-wrap:wrap}
 .a{color:var(--ans);font-family:var(--en);font-weight:600;visibility:hidden}
 .show .a{visibility:visible}
 .a.zh{font-family:var(--sans);font-weight:700}
+.kk{font-family:"Segoe UI","Lucida Sans Unicode","Noto Sans","Arial Unicode MS",sans-serif;font-weight:400;letter-spacing:.02em}
+.kk.sm{font-size:15px;color:var(--muted)}
+.a .kk{font-size:14px;margin-left:4px}
 footer{margin-top:32px;font-size:13px;color:var(--muted)}
 @media (max-width:560px){ol.two,ol.three{grid-template-columns:1fr} body{font-size:17px}}
 @media print{
@@ -83,7 +86,7 @@ footer{margin-top:32px;font-size:13px;color:var(--muted)}
   </section>
   <section>
     <h2>二、看英文，寫中文意思 <span class="pts">每題 3 分，共 18 分</span></h2>
-    <ol class="three" id="s2"></ol>
+    <ol class="two" id="s2"></ol>
   </section>
   <section>
     <h2>三、字母填空 <span class="pts">每題 3 分，共 18 分</span></h2>
@@ -137,9 +140,9 @@ function choice(i, stem, opts, ans){
 
 function build(first){
   const W = first ? WORDS : shuffle(WORDS);
-  $("#s1").innerHTML = W.map((x,i) => `<li>${n(i)}<span>${x.zh}</span>${blank(x.w)}</li>`).join("");
+  $("#s1").innerHTML = W.map((x,i) => `<li>${n(i)}<span>${x.zh}</span>${blank(x.w)}${A(`<span class="kk">${x.kk}</span>`)}</li>`).join("");
   const W2 = first ? [WORDS[2],WORDS[3],WORDS[1],WORDS[5],WORDS[0],WORDS[4]] : shuffle(WORDS);
-  $("#s2").innerHTML = W2.map((x,i) => `<li>${n(i)}<span class="en">${x.w}</span>${`<span class="blank">${A(x.zh, true)}</span>`}</li>`).join("");
+  $("#s2").innerHTML = W2.map((x,i) => `<li>${n(i)}<span class="en">${x.w}</span><span class="kk sm">${x.kk}</span>${`<span class="blank">${A(x.zh, true)}</span>`}</li>`).join("");
   const W3 = first ? [WORDS[3],WORDS[5],WORDS[4],WORDS[1],WORDS[0],WORDS[2]] : shuffle(WORDS);
   $("#s3").innerHTML = W3.map((x,i) => {
     const h = HOLES[x.w];
