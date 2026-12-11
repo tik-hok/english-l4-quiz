@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 4 聽考</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#fbfcfd; --card:#ffffff; --ink:#1f2933; --muted:#66717d; --line:#dbe3ea;
+  --acc:#1d6fb8; --soft:#e8f2fb; --ok:#2f7d4f; --oksoft:#e6f3ea; --no:#b3261e; --nosoft:#fbeae8;
+  --en:"Fredoka","Comic Sans MS",system-ui,sans-serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b1e22; --card:#24282e; --ink:#eceff2; --muted:#a2aab3; --line:#383e46;
+  --acc:#7db9f0; --soft:#1f2f40; --ok:#6fd39a; --oksoft:#1f3428; --no:#ff8a80; --nosoft:#3a2422; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1e22; --card:#24282e; --ink:#eceff2; --muted:#a2aab3; --line:#383e46;
+  --acc:#7db9f0; --soft:#1f2f40; --ok:#6fd39a; --oksoft:#1f3428; --no:#ff8a80; --nosoft:#3a2422; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.home{color:var(--acc);text-decoration:none;font-size:15px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:30px;line-height:1.25;margin:6px 0 4px}
+h1 .en{font-family:var(--en);color:var(--acc)}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.opts{display:grid;gap:16px}
+.opt{display:grid;gap:8px}
+.opt > span{font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-block;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer}
+.seg input:checked + span{border-color:var(--acc);background:var(--soft);color:var(--acc);font-weight:700}
+.seg input:focus-visible + span{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--muted);margin:0}
+.warn{font-size:14px;color:var(--no);background:var(--nosoft);border-radius:8px;padding:8px 12px;margin:0}
+button{font-family:var(--sans);font-size:17px;padding:12px 20px;border-radius:10px;cursor:pointer;
+  border:1.5px solid var(--acc);background:transparent;color:var(--acc)}
+button.main{background:var(--acc);color:var(--paper);font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.big{width:100%;font-size:20px;padding:16px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 18px}
+.progress i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.qnum{text-align:center}
+.qnum .k{font-size:20px;color:var(--muted)}
+.qnum b{display:block;font-family:var(--en);font-size:84px;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
+.qnum .of{font-size:16px;color:var(--muted)}
+.speaker{display:grid;place-items:center;margin:10px auto 6px;width:84px;height:84px;border-radius:50%;
+  background:var(--soft);color:var(--acc);font-size:38px;border:0;padding:0}
+.speaker.talk{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.status{text-align:center;color:var(--muted);min-height:1.6em;margin:0}
+.peek{text-align:center;font-family:var(--en);font-size:40px;font-weight:600;min-height:1.5em;margin:6px 0 0;color:var(--ink)}
+.peek small{display:block;font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted)}
+.ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:18px}
+.row2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row2 button{font-size:14px;padding:8px 14px;border-color:var(--line);color:var(--muted)}
+.row2 button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+.score{text-align:center;margin-bottom:16px}
+.score b{display:block;font-family:var(--en);font-size:64px;line-height:1.1;color:var(--acc)}
+.score p{margin:4px 0 0;font-size:18px}
+.medal{font-size:44px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.list button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  border:1.5px solid var(--line);color:var(--ink);background:var(--card);padding:10px 12px;font-size:16px}
+.list .no{font-size:13px;color:var(--muted);min-width:2em}
+.list .w{font-family:var(--en);font-size:26px;font-weight:600;flex:1;min-width:0;line-height:1.2}
+.list .w small{display:block;font-family:var(--sans);font-weight:400;font-size:12px;color:var(--muted)}
+.list .mk{font-size:22px;width:1.2em;text-align:center}
+.list button.ok{border-color:var(--ok);background:var(--oksoft)}
+.list button.ok .mk{color:var(--ok)}
+.list button.bad{border-color:var(--no);background:var(--nosoft)}
+.list button.bad .mk{color:var(--no)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions button{flex:1 1 180px}
+h2{font-size:22px;margin:0 0 6px}
+@media (max-width:480px){.qnum b{font-size:68px}.ctrl{grid-template-columns:1fr 1fr}.ctrl .main{grid-column:1/-1;order:-1}}
+@media (prefers-reduced-motion:reduce){.speaker.talk{animation:none}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="./">← 回首頁</a>
+    <span class="eyebrow">英語 · 四上 第四課</span>
+  </div>
+  <h1><span class="en">Lesson 4</span> 聽考</h1>
+
+  <section id="setup">
+    <p class="lead">老師會用隨機的順序考全部 <b id="total">6</b> 個單字。拿出一張紙，聽到第幾題，就在第幾題寫下<b>英文單字</b>。</p>
+    <div class="card opts">
+      <div class="opt"><span>老師念什麼</span>
+        <div class="seg">
+          <label><input type="radio" name="ask" value="en" checked><span>念英文，寫英文</span></label>
+          <label><input type="radio" name="ask" value="zh"><span>念中文，寫英文</span></label>
+        </div>
+        <p class="note">念英文時會加一句例句；念中文時只說意思，要自己想出英文。</p>
+      </div>
+      <div class="opt"><span>念的速度</span>
+        <div class="seg">
+          <label><input type="radio" name="rate" value="0.65"><span>慢慢念</span></label>
+          <label><input type="radio" name="rate" value="0.85" checked><span>正常</span></label>
+        </div>
+      </div>
+      <div class="opt"><span>換下一題</span>
+        <div class="seg">
+          <label><input type="radio" name="mode" value="auto" checked><span>自動（寫字時間到就念下一題）</span></label>
+          <label><input type="radio" name="mode" value="hand"><span>自己按「下一題」</span></label>
+        </div>
+      </div>
+      <div class="opt"><span>每題寫字時間</span>
+        <div class="seg">
+          <label><input type="radio" name="gap" value="5"><span>短</span></label>
+          <label><input type="radio" name="gap" value="8" checked><span>中</span></label>
+          <label><input type="radio" name="gap" value="12"><span>長</span></label>
+        </div>
+        <p class="note">字母越多的單字，會自動多給一點時間。</p>
+      </div>
+      <p class="warn" id="noVoice" hidden></p>
+      <button class="main big" id="startBtn" type="button">開始聽考</button>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="qnum"><span class="k">第</span><b id="qn">1</b><span class="of">題 ／ 共 <span id="qt">6</span> 題</span></div>
+      <button class="speaker" id="spk" type="button" aria-label="再念一次">🔊</button>
+      <p class="status" id="status" aria-live="polite">準備好了嗎？</p>
+      <p class="peek" id="peek" hidden></p>
+      <div class="ctrl">
+        <button type="button" id="prevBtn">◀ 上一題</button>
+        <button type="button" class="main" id="againBtn">🔊 再念一次</button>
+        <button type="button" id="nextBtn">下一題 ▶</button>
+      </div>
+      <div class="row2">
+        <button type="button" id="pauseBtn" aria-pressed="false">⏸ 暫停自動</button>
+        <button type="button" id="peekBtn" aria-pressed="false">👀 老師看題目</button>
+        <button type="button" id="endBtn">交卷，對答案</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" hidden>
+    <div class="card">
+      <div class="score"><span class="medal" id="medal">✏️</span><b id="score">0 分</b><p id="praise"></p></div>
+      <h2>對答案</h2>
+      <p class="note" style="margin-bottom:10px">題號是剛剛考的順序。全部先算對，拼錯的請點一下變 ✗。</p>
+      <ul class="list" id="list"></ul>
+      <div class="actions">
+        <button type="button" class="main" id="retryWrong">只考寫錯的單字</button>
+        <button type="button" id="retryAll">全部重新洗牌再考</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="words.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const ALL = window.WORDS;
+$("#total").textContent = ALL.length;
+const val = n => document.querySelector(`input[name="${n}"]:checked`).value;
+
+/* ---------- voices: one English, one Taiwan Mandarin ---------- */
+let EN = null, ZH = null;
+function pick(list, prefs){ for (const p of prefs){ const f = list.find(v => p.test(v.name)); if (f) return f; } return list[0] || null; }
+function pickVoices(){
+  try{
+    const vs = speechSynthesis.getVoices(); if (!vs.length) return;
+    EN = pick(vs.filter(v => /^en[-_]US/i.test(v.lang)), [/Aria.*(Online|Natural)/i,/Jenny.*(Online|Natural)/i,/(Online|Natural)/i,/Google/i,/Samantha/i,/Zira/i])
+      || pick(vs.filter(v => /^en/i.test(v.lang)), [/(Online|Natural)/i,/Google/i]);
+    ZH = pick(vs.filter(v => /^zh[-_]TW/i.test(v.lang)), [/HsiaoChen.*(Online|Natural)/i,/HsiaoYu.*(Online|Natural)/i,/(Online|Natural)/i,/Google/i,/Meijia|美佳/i,/Hanhan|Yating|Zhiwei/i]);
+    const miss = [];
+    if (!EN) miss.push("英文"); if (!ZH) miss.push("台灣中文");
+    $("#noVoice").hidden = !miss.length;
+    $("#noVoice").textContent = `這台裝置找不到${miss.join("和")}語音，可能念不出聲音。可以按「老師看題目」，由大人來念。`;
+  }catch(e){}
+}
+try{ pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }catch(e){}
+
+let order = [], idx = 0, token = 0, timer = null, paused = false, marks = [];
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* parts: number = pause ms; {t, lang} = text */
+function speakList(parts, done){
+  const my = ++token;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const rate = parseFloat(val("rate"));
+  let i = 0;
+  const next = () => {
+    if (my !== token) return;
+    if (i >= parts.length){ $("#spk").classList.remove("talk"); done && done(); return; }
+    const p = parts[i++];
+    if (typeof p === "number"){ setTimeout(next, p); return; }
+    try{
+      const u = new SpeechSynthesisUtterance(p.t);
+      const en = p.lang === "en";
+      u.lang = en ? "en-US" : "zh-TW"; u.rate = en ? rate * 0.95 : rate; u.pitch = 1.05;
+      const v = en ? EN : ZH; if (v) u.voice = v;
+      let fired = false;
+      const go = () => { if (!fired){ fired = true; next(); } };
+      u.onend = go; u.onerror = go;
+      setTimeout(go, 1800 + p.t.length * 400 / rate);
+      speechSynthesis.speak(u);
+    }catch(e){ next(); }
+  };
+  $("#spk").classList.add("talk");
+  next();
+}
+const zh = t => ({ t, lang: "zh" }), en = t => ({ t, lang: "en" });
+
+function clearTimer(){ if (timer){ clearInterval(timer); timer = null; } }
+function show(){
+  const q = order[idx];
+  $("#qn").textContent = idx + 1;
+  $("#qt").textContent = order.length;
+  $("#bar").style.width = (idx / order.length * 100) + "%";
+  $("#prevBtn").disabled = idx === 0;
+  $("#nextBtn").textContent = idx === order.length - 1 ? "完成 ▶" : "下一題 ▶";
+  $("#peek").innerHTML = `${q.w}<small>${q.zh}　·　${q.s}</small>`;
+}
+function read(){
+  clearTimer();
+  const q = order[idx];
+  show();
+  $("#status").textContent = "仔細聽……";
+  const parts = val("ask") === "en"
+    ? [zh(`第${idx+1}題`), 500, en(q.w), 700, en(q.s), 800, en(q.w)]
+    : [zh(`第${idx+1}題`), 500, zh(q.zh.replace("……", "")), 900, zh(q.zh.replace("……", ""))];
+  speakList(parts, afterRead);
+}
+function afterRead(){
+  if (val("mode") !== "auto" || paused){ $("#status").textContent = "寫好了就按「下一題」"; return; }
+  let left = parseInt(val("gap"), 10) + Math.max(0, order[idx].w.length - 3) * 2;
+  const tick = () => {
+    $("#status").textContent = `寫字時間：還有 ${left} 秒`;
+    if (left-- <= 0){ clearTimer(); goNext(); }
+  };
+  tick(); timer = setInterval(tick, 1000);
+}
+function goNext(){ if (idx < order.length - 1){ idx++; read(); } else finish(); }
+function start(list){
+  order = shuffle(list); idx = 0; paused = false;
+  $("#pauseBtn").setAttribute("aria-pressed","false"); $("#pauseBtn").textContent = "⏸ 暫停自動";
+  $("#pauseBtn").hidden = val("mode") !== "auto";
+  $("#setup").hidden = true; $("#check").hidden = true; $("#quiz").hidden = false;
+  window.scrollTo(0,0);
+  $("#status").textContent = "準備好了嗎？";
+  show();
+  speakList([zh("聽考開始"), 700], read);
+}
+function stopAll(){ token++; clearTimer(); try{ speechSynthesis.cancel(); }catch(e){} $("#spk").classList.remove("talk"); }
+
+function finish(){
+  stopAll();
+  $("#bar").style.width = "100%";
+  marks = order.map(() => true);
+  const ul = $("#list"); ul.innerHTML = "";
+  order.forEach((q,i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" class="ok" aria-pressed="true"><span class="no">${i+1}.</span><span class="w">${q.w}<small>${q.zh}</small></span><span class="mk">✓</span></button>`;
+    li.firstChild.addEventListener("click", e => {
+      marks[i] = !marks[i];
+      const b = e.currentTarget;
+      b.className = marks[i] ? "ok" : "bad";
+      b.setAttribute("aria-pressed", marks[i]);
+      b.querySelector(".mk").textContent = marks[i] ? "✓" : "✗";
+      score();
+    });
+    ul.appendChild(li);
+  });
+  $("#quiz").hidden = true; $("#check").hidden = false;
+  window.scrollTo(0,0);
+  score();
+  speakList([zh("交卷囉！我們來對答案。")]);
+}
+function score(){
+  const right = marks.filter(Boolean).length, n = marks.length;
+  const pts = Math.round(right / n * 100);
+  $("#score").textContent = `${pts} 分`;
+  let medal = "🌱", msg = `答對 ${right} 題，共 ${n} 題。多練幾次一定會進步！`;
+  if (pts === 100){ medal = "🏆"; msg = `全部 ${n} 題都拼對，Great job!`; }
+  else if (pts >= 80){ medal = "🥇"; msg = `答對 ${right} / ${n} 題，只差一點點就全對！`; }
+  else if (pts >= 60){ medal = "🥈"; msg = `答對 ${right} / ${n} 題，把錯的再練一次。`; }
+  $("#medal").textContent = medal; $("#praise").textContent = msg;
+  const wrong = n - right;
+  $("#retryWrong").disabled = wrong === 0;
+  $("#retryWrong").textContent = wrong ? `只考寫錯的 ${wrong} 個單字` : "沒有寫錯的單字 🎉";
+}
+
+$("#startBtn").onclick = () => start(ALL);
+$("#againBtn").onclick = () => read();
+$("#spk").onclick = () => read();
+$("#nextBtn").onclick = () => { stopAll(); goNext(); };
+$("#prevBtn").onclick = () => { if (idx > 0){ stopAll(); idx--; read(); } };
+$("#endBtn").onclick = () => finish();
+$("#pauseBtn").onclick = e => {
+  paused = !paused;
+  e.currentTarget.setAttribute("aria-pressed", paused);
+  e.currentTarget.textContent = paused ? "▶ 繼續自動" : "⏸ 暫停自動";
+  if (paused){ clearTimer(); $("#status").textContent = "已暫停，寫好了按「下一題」"; }
+  else if (!timer) afterRead();
+};
+$("#peekBtn").onclick = e => {
+  const on = $("#peek").hidden;
+  $("#peek").hidden = !on;
+  e.currentTarget.setAttribute("aria-pressed", on);
+};
+$("#retryWrong").onclick = () => start(order.filter((q,i) => !marks[i]));
+$("#retryAll").onclick = () => start(ALL);
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英語四上 Lesson 4 單字小考</title>
+<meta name="description" content="康軒國小英語四上第四課 in、on、under、box、chair、desk 的隨機聽考與可列印考卷。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+:root{
+  --paper:#fbfcfd; --card:#ffffff; --ink:#1f2933; --muted:#66717d; --line:#dbe3ea;
+  --acc:#1d6fb8; --soft:#e8f2fb;
+  --en:"Fredoka","Comic Sans MS",system-ui,sans-serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1b1e22; --card:#24282e; --ink:#eceff2; --muted:#a2aab3; --line:#383e46;
+  --acc:#7db9f0; --soft:#1f2f40; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1b1e22; --card:#24282e; --ink:#eceff2; --muted:#a2aab3; --line:#383e46;
+  --acc:#7db9f0; --soft:#1f2f40; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding-block:36px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--muted)}
+h1{font-size:34px;line-height:1.25;margin:6px 0 8px;text-wrap:balance}
+h1 .en{font-family:var(--en);color:var(--acc)}
+.lead{color:var(--muted);margin:0 0 24px;max-width:36em}
+.choices{display:grid;gap:14px}
+a.choice{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+a.choice:hover{border-color:var(--acc)}
+a.choice:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a.choice.main{border-color:var(--acc);background:var(--soft)}
+.ic{font-size:36px}
+.choice b{display:block;font-size:24px}
+.choice span{color:var(--muted);font-size:15px}
+.go{color:var(--acc);font-size:24px}
+.words{margin-top:28px}
+.words h2{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.grid li{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}
+.grid b{display:block;font-family:var(--en);font-size:28px;font-weight:600;color:var(--acc);line-height:1.2}
+.grid span{font-size:15px;color:var(--muted)}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">英語 · 四年級上學期 · 第四課</div>
+  <h1><span class="en">Lesson 4</span> 單字小考</h1>
+  <p class="lead">這次要考 6 個單字。先聽考，再寫考卷。</p>
+  <div class="choices">
+    <a class="choice main" href="listen.html"><span class="ic">🔊</span><div><b>聽考</b><span>隨機念出全部單字，寫完自己對答案、算分數</span></div><span class="go">›</span></a>
+    <a class="choice" href="sheet.html"><span class="ic">✏️</span><div><b>考卷</b><span>中翻英、英翻中、字母填空、選擇、句子填空，附答案，可列印</span></div><span class="go">›</span></a>
+  </div>
+  <section class="words">
+    <h2>這次要考的單字</h2>
+    <ul class="grid" id="wl"></ul>
+  </section>
+  <footer>例句為自編練習句。</footer>
+</div>
+<script src="words.js"></script>
+<script>
+document.getElementById("wl").innerHTML = WORDS.map(x => `<li><b>${x.w}</b><span>${x.zh}</span></li>`).join("");
+</script>
+</body>
+</html>
